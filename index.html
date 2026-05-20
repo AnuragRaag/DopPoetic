@@ -5,30 +5,443 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dop Poetic · 250ml · ₹199</title>
   <meta name="description" content="A Mental State Beverage. Engineered for high performers. Three formulations, one philosophy.">
-  <meta property="og:title" content="Dop Poetic · A Mental State Beverage">
-  <meta property="og:description" content="Sunwave · Stillwave · Moonwave. 250ml · ₹199. Brewed in Bangalore.">
-
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="styles.css">
+  <style>
+:root {
+  --bg: #050505; --bg-1: #0d0d0d; --bg-2: #161616;
+  --fg-0: #f4f1ea; --fg-1: #c7c4be; --fg-2: #8e8a83;
+  --line: rgba(244,241,234,0.14); --line-soft: rgba(244,241,234,0.07);
+  --neon: #C8FF00;
+  --font-sans: "Inter Tight", -apple-system, sans-serif;
+  --font-display: "Inter Tight", sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --font-script: "Caveat", cursive;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg); color: var(--fg-0);
+  font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility; overflow-x: hidden; min-height: 100vh;
+}
+#root { min-height: 100vh; }
+.tpage {
+  position: relative; min-height: 100vh; padding: 22px 48px 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse 60% 50% at 50% 50%, #181818 0%, #050505 80%);
+}
+.tpage::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 30% 20%, rgba(255,255,255,0.025), transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(255,255,255,0.02), transparent 45%);
+  pointer-events: none; z-index: 0;
+}
+.t-serial-tl, .t-serial-tr, .t-serial-bl, .t-serial-br {
+  position: absolute; font-family: var(--font-mono);
+  font-size: 10px; letter-spacing: 0.2em; color: var(--fg-2); z-index: 8;
+}
+.t-serial-tl { top: 10px; left: 48px; } .t-serial-tr { top: 10px; right: 48px; }
+.t-serial-bl { bottom: 10px; left: 48px; } .t-serial-br { bottom: 10px; right: 48px; }
+.t-top {
+  position: relative; z-index: 10; background: var(--bg);
+  display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 36px; padding: 16px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.t-brand {
+  font-family: var(--font-display); font-weight: 800; font-size: 19px;
+  letter-spacing: -0.01em; display: flex; align-items: center; gap: 12px; white-space: nowrap;
+}
+.t-brand .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--neon); box-shadow: 0 0 12px var(--neon);
+}
+.t-nav {
+  display: flex; gap: 26px; justify-self: center;
+  font-size: 11px; letter-spacing: 0.18em; font-weight: 500; white-space: nowrap;
+}
+.t-nav a { color: var(--fg-1); cursor: pointer; text-decoration: none; transition: color 0.15s; position: relative; }
+.t-nav a:hover, .t-nav a.active { color: var(--fg-0); }
+.t-nav a.active::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -7px;
+  height: 1px; background: var(--neon);
+}
+.t-cart {
+  display: flex; align-items: baseline; gap: 14px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em; color: var(--fg-1); cursor: pointer;
+}
+.t-cart b { font-family: var(--font-display); font-weight: 700; color: var(--fg-0); font-size: 17px; }
+.t-hero {
+  position: relative; z-index: 5; padding: 30px 0 0;
+  min-height: calc(100vh - 200px);
+  display: grid; grid-template-columns: 1.05fr 1.4fr 1fr; gap: 32px; align-items: center;
+}
+.t-left { position: relative; z-index: 6; }
+.t-eyebrow {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em; color: var(--fg-1);
+  display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+}
+.t-eyebrow::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--accent, var(--neon)); box-shadow: 0 0 10px var(--accent, var(--neon));
+}
+.t-headline {
+  font-family: var(--font-display); font-weight: 800;
+  font-size: clamp(48px, 6.4vw, 88px); line-height: 0.9; letter-spacing: -0.035em; margin: 26px 0 0;
+}
+.t-headline em { font-style: normal; color: var(--accent, var(--neon)); }
+.t-headline .strike { text-decoration: line-through; text-decoration-thickness: 4px; color: var(--fg-2); }
+.t-sub { font-size: 16px; line-height: 1.55; color: var(--fg-1); max-width: 380px; margin-top: 24px; }
+.t-actions { display: flex; gap: 10px; margin-top: 34px; flex-wrap: wrap; }
+.t-btn {
+  background: var(--fg-0); color: #050505; border: none; padding: 17px 26px;
+  font-family: var(--font-sans); font-weight: 600; font-size: 12px; letter-spacing: 0.2em;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 18px;
+  transition: background 0.15s, transform 0.15s; white-space: nowrap;
+}
+.t-btn:hover { background: var(--neon); transform: translateY(-1px); }
+.t-btn .price {
+  padding-left: 18px; border-left: 1px solid rgba(10,10,10,0.25);
+  font-family: var(--font-mono); font-weight: 500; font-size: 13px; letter-spacing: 0.05em;
+}
+.t-btn.ghost {
+  background: transparent; color: var(--fg-0); border: 1px solid var(--fg-1); font-weight: 500;
+}
+.t-btn.ghost:hover { background: var(--neon); color: #050505; border-color: var(--neon); }
+.t-stage {
+  position: relative; min-height: 540px; display: grid;
+  place-items: center; z-index: 4; overflow: visible;
+}
+.t-stage > .t-hero-can { z-index: 5; position: relative; }
+.t-tile { position: absolute; filter: brightness(0.7) contrast(0.95); pointer-events: none; z-index: 1; }
+.t-tile.t1 { top: -8%;  left: -38%; opacity: 0.55; }
+.t-tile.t2 { top: -12%; right: -38%; opacity: 0.55; }
+.t-tile.t3 { bottom: -20%; left: -36%; opacity: 0.45; }
+.t-tile.t4 { bottom: -24%; right: -40%; opacity: 0.45; }
+.t-tile.t5 { top: 22%; left: -60%; opacity: 0.35; transform: scale(0.6); }
+.t-tile.t6 { bottom: 18%; right: -60%; opacity: 0.35; transform: scale(0.6); }
+.t-right { position: relative; z-index: 6; display: flex; flex-direction: column; gap: 28px; }
+.t-spec-card {
+  border: 1px solid var(--line); padding: 22px;
+  background: rgba(5,5,5,0.85); backdrop-filter: blur(10px);
+}
+.t-spec-card .head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; color: var(--fg-2);
+  margin-bottom: 18px; border-bottom: 1px solid var(--line); padding-bottom: 14px;
+}
+.t-spec-card .head .num {
+  font-family: var(--font-display); font-weight: 800; font-size: 36px;
+  letter-spacing: -0.02em; color: var(--fg-0); line-height: 0.9;
+}
+.t-spec-row { display: flex; justify-content: space-between; font-size: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); }
+.t-spec-row:last-child { border-bottom: none; }
+.t-spec-row .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; color: var(--fg-2); }
+.t-spec-row .v { font-family: var(--font-display); font-weight: 600; font-size: 13px; color: var(--fg-0); white-space: nowrap; }
+.t-quote { font-family: var(--font-script); font-size: 24px; line-height: 1.25; color: var(--fg-0); font-weight: 600; }
+.t-quote-by { margin-top: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; color: var(--fg-2); }
+.t-variants {
+  position: relative; z-index: 6;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  margin: 60px -48px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.t-vcard {
+  padding: 22px 48px; display: flex; align-items: center; gap: 18px;
+  cursor: pointer; border-right: 1px solid var(--line-soft); transition: background 0.2s;
+}
+.t-vcard:last-child { border-right: none; }
+.t-vcard:hover { background: rgba(244,241,234,0.03); }
+.t-vcard.active { background: rgba(200,255,0,0.04); }
+.t-vcard.active .t-vnum { color: var(--accent); }
+.t-vnum { font-family: var(--font-display); font-weight: 800; font-size: 44px; letter-spacing: -0.02em; color: var(--fg-1); line-height: 0.9; transition: color 0.2s; }
+.t-vcol { display: flex; flex-direction: column; gap: 4px; }
+.t-vname { font-family: var(--font-display); font-weight: 700; font-size: 18px; color: var(--fg-0); white-space: nowrap; }
+.t-vphase { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; color: var(--fg-2); }
+.t-vdot { margin-left: auto; width: 12px; height: 12px; border-radius: 50%; }
+.t-lineup { position: relative; z-index: 5; padding: 80px 0 100px; }
+.t-lineup-head { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 32px; margin-bottom: 56px; }
+.t-philo-l-eyebrow { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em; color: var(--fg-2); margin-bottom: 14px; }
+.t-lineup-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(36px,4.4vw,64px); line-height: 0.95; letter-spacing: -0.025em; }
+.t-lineup-title em { font-style: normal; color: var(--neon); }
+.t-lineup-sub { font-size: 14px; line-height: 1.5; color: var(--fg-1); max-width: 320px; }
+.t-lineup-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  position: relative; padding: 50px 0;
+  background:
+    repeating-linear-gradient(0deg, var(--line-soft) 0 1px, transparent 1px 60px),
+    repeating-linear-gradient(90deg, var(--line-soft) 0 1px, transparent 1px 60px);
+}
+.t-lineup-cell { display: flex; flex-direction: column; align-items: center; gap: 18px; position: relative; padding-bottom: 60px; }
+.t-lineup-cell .cant-shell { transition: transform 0.4s; }
+.t-lineup-cell:hover .cant-shell { transform: rotate(0deg) scale(1.05) !important; }
+.t-lineup-tag { position: absolute; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.t-lineup-name { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--fg-0); }
+.t-lineup-meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: var(--fg-2); }
+.t-philo { position: relative; z-index: 5; padding: 80px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 80px 0 0; }
+.t-philo-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+.t-philo-l-head { font-family: var(--font-display); font-weight: 700; font-size: clamp(36px,4vw,54px); line-height: 1; letter-spacing: -0.025em; }
+.t-philo-l-head em { font-style: normal; color: var(--neon); }
+.t-philo-r { display: flex; flex-direction: column; gap: 22px; font-size: 16px; line-height: 1.55; color: var(--fg-1); max-width: 560px; }
+.t-philo-r p:first-child::first-letter {
+  font-family: var(--font-display); font-weight: 800; font-size: 64px;
+  line-height: 0.9; float: left; margin: 2px 8px 0 0; color: var(--fg-0);
+}
+.t-foot {
+  position: relative; z-index: 5; padding: 28px 0;
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.18em; color: var(--fg-2);
+  border-top: 1px solid var(--line); margin-top: 48px;
+}
+.t-foot b { font-family: var(--font-display); font-weight: 800; color: var(--fg-0); letter-spacing: -0.01em; }
+.cant-shell { position: relative; transition: transform 0.5s; }
+.cant-shell.floating { animation: cant-float 7s ease-in-out infinite; }
+@keyframes cant-float {
+  0%, 100% { transform: rotate(var(--tilt,-12deg)) translateY(0); }
+  50%       { transform: rotate(var(--tilt,-12deg)) translateY(-6px); }
+}
+.cant-shadow { position: absolute; background: radial-gradient(ellipse,rgba(0,0,0,0.85) 0%,transparent 65%); filter: blur(10px); z-index: 0; }
+.cant-label { position: absolute; inset: 12% 0 9%; z-index: 2; display: flex; flex-direction: column; color: #0a0a0a; font-family: var(--font-sans); font-weight: 500; }
+.cant-band { display: flex; justify-content: space-between; align-items: flex-start; padding: 0 7%; flex-shrink: 0; }
+.cant-band-top { padding-bottom: 4%; }
+.cant-band-tall { flex: 1; position: relative; align-items: center; }
+.cant-band-num { justify-content: flex-end; align-items: flex-end; }
+.cant-band-l { display: flex; flex-direction: column; gap: 1px; font-size: 0.7em; letter-spacing: 0.16em; text-transform: uppercase; }
+.cant-band-r { display: flex; flex-direction: column; text-align: right; font-size: 0.7em; letter-spacing: 0.16em; text-transform: uppercase; gap: 1px; }
+.cant-band-r-tight { gap: 0; }
+.cant-word { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; text-transform: none; }
+.cant-word-sub { font-size: 0.65em; letter-spacing: 0.24em; margin-top: 4px; font-weight: 600; }
+.cant-hr { height: 1px; background: rgba(0,0,0,0.5); margin: 4% 0; flex-shrink: 0; }
+.cant-rot { font-family: var(--font-display); font-weight: 700; font-size: 1.3em; letter-spacing: -0.02em; line-height: 1; }
+.cant-dot { border-radius: 50%; position: absolute; left: 50%; top: 50%; transform: translate(-30%,-50%); }
+.cant-big { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.06em; line-height: 0.78; color: #0a0a0a; }
+.cant-brushed { position: absolute; inset: 0; opacity: 0.9; pointer-events: none; z-index: 1; }
+@media (max-width: 1280px) { .t-hero { grid-template-columns: 1fr 1.3fr 1fr; gap: 24px; } }
+@media (max-width: 900px) {
+  .tpage { padding: 18px 24px 0; }
+  .t-variants { margin: 60px -24px 0; }
+  .t-vcard { padding: 18px 24px; }
+  .t-serial-tl, .t-serial-bl { left: 24px; } .t-serial-tr, .t-serial-br { right: 24px; }
+  .t-hero { grid-template-columns: 1fr; }
+  .t-variants { grid-template-columns: 1fr; }
+  .t-vcard { border-right: none; border-bottom: 1px solid var(--line-soft); }
+  .t-nav { display: none; }
+  .t-lineup-grid { grid-template-columns: 1fr; gap: 60px; padding: 30px 0; }
+  .t-philo-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+  </style>
 </head>
 <body>
   <div id="root"></div>
-
-  <!-- React 18 + ReactDOM via CDN -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-
-  <!-- Babel Standalone for JSX in-browser (dev convenience — swap for a build step for prod) -->
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-
-  <!-- Can component + variant data -->
-  <script type="text/babel" src="can.js" data-presets="react"></script>
-
-  <!-- Main app -->
-  <script type="text/babel" src="app.js" data-presets="react"></script>
+  <script type="text/babel">
+const T_VARIANTS = {
+  sun:  { key:"sun",   name:"SUNWAVE",   phase:"PERFORM", eyebrow:"MADE FOR DAYBREAK",   line1:"Clarity at the beginning.",       line2:"For the first hours of your work.",      number:"01", roman:"I/III",   caffeine:"60", ph:"7.0", accent:"#FF7A2A", accent2:"#FFD23F" },
+  still:{ key:"still", name:"STILLWAVE", phase:"FOCUS",   eyebrow:"MADE FOR DEEP WORK",  line1:"Precision in the middle.",        line2:"For the deep work hours.",               number:"02", roman:"II/III",  caffeine:"75", ph:"7.0", accent:"#00DCDC", accent2:"#3BA0FF" },
+  moon: { key:"moon",  name:"MOONWAVE",  phase:"RESTORE", eyebrow:"MADE FOR LATE HOURS", line1:"Recovery at the end.",            line2:"A wind-down for high-stakes minds.",     number:"03", roman:"III/III", caffeine:"0",  ph:"7.0", accent:"#FF3FA6", accent2:"#A14CFF" },
+};
+const KEYS = ["sun","still","moon"];
+const { useState, useEffect } = React;
+function PullTabT({ lidW, lidH }) {
+  return (
+    <div style={{ position:"absolute", left:"50%", top:"26%", width:lidW*0.48, height:lidH*0.32, transform:"translateX(-50%)", zIndex:4 }}>
+      <svg width="100%" height="100%" viewBox="0 0 100 22" preserveAspectRatio="none" style={{overflow:"visible",display:"block"}}>
+        <defs>
+          <linearGradient id="tabT1" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#fafafa"/><stop offset="55%" stopColor="#a8a8a6"/><stop offset="100%" stopColor="#5a5a58"/>
+          </linearGradient>
+          <linearGradient id="tabT2" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stopColor="#9a9a98"/><stop offset="100%" stopColor="#d4d4d2"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="2" rx="9" ry="9" width="92" height="18" fill="url(#tabT1)" stroke="#2a2a28" strokeWidth="0.5"/>
+        <rect x="12" y="6" rx="6" ry="6" width="76" height="10" fill="url(#tabT2)" stroke="#2a2a28" strokeWidth="0.4"/>
+        <circle cx="50" cy="11" r="2.4" fill="#2c2c2a" stroke="#bbb" strokeWidth="0.4"/>
+        <circle cx="50" cy="11" r="0.9" fill="#0a0a0a"/>
+      </svg>
+    </div>
+  );
+}
+function CanTile({ variant="sun", width=240, tilt=-12, floating=false }) {
+  const v = T_VARIANTS[variant];
+  const W = width, H = W*2.55, lidH = W*0.16, lidR = lidH/2;
+  const bodyGradient = `linear-gradient(90deg,#6c6c6a 0%,#8e8e8c 6%,#c4c4c2 18%,#e2e2e0 38%,#ededeb 50%,#e2e2e0 62%,#b4b4b2 82%,#8a8a88 94%,#5a5a58 100%)`;
+  const lidGrad   = `linear-gradient(180deg,#d0cfcc 0%,#aaa9a6 35%,#6c6c69 78%,#424240 100%)`;
+  const topRimGrad= `linear-gradient(90deg,#0c0c0a 0%,#3a3a38 18%,#aaa9a5 50%,#3a3a38 82%,#0c0c0a 100%)`;
+  const botGrad   = `radial-gradient(ellipse at 50% 0%,#232220 0%,#050505 90%)`;
+  const brushed   = `repeating-linear-gradient(90deg,rgba(0,0,0,0.025) 0px,rgba(255,255,255,0.02) 1px,rgba(0,0,0,0.03) 2px,transparent 3px,transparent 4px)`;
+  return (
+    <div className={`cant-shell${floating?" floating":""}`} style={{width:W,height:H,transform:`rotate(${tilt}deg)`,"--tilt":`${tilt}deg`}}>
+      <div style={{width:W,height:H,position:"relative"}}>
+        <div className="cant-shadow" style={{width:W*1.5,height:W*0.3,left:"50%",bottom:-W*0.2,transform:"translateX(-50%)"}} />
+        <div style={{position:"absolute",width:W*0.94,height:lidH,left:W*0.03,top:0,background:lidGrad,borderRadius:"50%",overflow:"hidden",zIndex:1,boxShadow:"inset 0 -3px 8px rgba(0,0,0,0.5),inset 0 2px 3px rgba(255,255,255,0.5)"}}>
+          <div style={{position:"absolute",left:"12%",right:"20%",top:"44%",height:"1px",background:"rgba(0,0,0,0.5)",borderRadius:"50%",transform:"scaleY(2.2)"}}/>
+          <PullTabT lidW={W*0.94} lidH={lidH}/>
+        </div>
+        <div style={{position:"absolute",top:lidR-1,bottom:lidR-1,left:0,right:0,background:bodyGradient,overflow:"hidden",zIndex:2,boxShadow:"0 20px 60px rgba(0,0,0,0.65),0 8px 24px rgba(0,0,0,0.4)"}}>
+          <div className="cant-brushed" style={{backgroundImage:brushed}}/>
+          <div style={{position:"absolute",top:0,left:0,right:0,height:3,background:topRimGrad,zIndex:3}}/>
+          <div style={{position:"absolute",top:3,left:0,right:0,height:W*0.05,background:"linear-gradient(180deg,rgba(0,0,0,0.32),rgba(0,0,0,0))",zIndex:2}}/>
+          <div style={{position:"absolute",left:"45%",width:"8%",top:0,bottom:0,background:"linear-gradient(180deg,transparent,rgba(255,255,255,0.4) 30%,rgba(255,255,255,0.45) 70%,transparent)",filter:"blur(3px)",pointerEvents:"none",zIndex:1}}/>
+          <div className="cant-label" style={{color:"#0a0a0a",fontSize:W*0.04}}>
+            <div className="cant-band cant-band-top">
+              <div className="cant-band-l">
+                <div className="cant-word" style={{fontSize:W*0.13}}>DOP POETIC.</div>
+                <div className="cant-word-sub">{v.name}</div>
+              </div>
+              <div className="cant-band-r"><div>MADE FOR THE</div><div>QUALITY OF YOUR</div><div>THINKING</div></div>
+            </div>
+            <div className="cant-hr"/>
+            <div className="cant-band">
+              <div className="cant-band-l"><div>DRINK MORE</div><div>INTENTIONALLY</div></div>
+              <div className="cant-band-r cant-band-r-tight"><div>NO. {v.roman}</div><div>{v.eyebrow}</div></div>
+            </div>
+            <div className="cant-hr"/>
+            <div className="cant-band">
+              <div className="cant-band-l"><div>BREWED IN INDIA</div><div>PH LEVEL {v.ph}</div><div>250 ML / 8.4 OZ</div></div>
+              <div className="cant-band-r cant-band-r-tight"><div className="cant-rot">{v.caffeine==="0"?"ZZZ":v.caffeine+"MG"}</div></div>
+            </div>
+            <div className="cant-hr"/>
+            <div className="cant-band cant-band-tall">
+              <div className="cant-dot" style={{background:v.accent,width:W*0.16,height:W*0.16,boxShadow:`0 0 ${W*0.06}px ${v.accent}88`}}/>
+            </div>
+            <div className="cant-hr"/>
+            <div className="cant-band cant-band-num"><div className="cant-big" style={{fontSize:W*0.5}}>{v.number}</div></div>
+          </div>
+          <div style={{position:"absolute",bottom:0,left:0,right:0,height:3,background:topRimGrad,zIndex:3}}/>
+        </div>
+        <div style={{position:"absolute",width:W*0.94,height:lidH,left:W*0.03,bottom:0,background:botGrad,borderRadius:"50%",zIndex:1,boxShadow:"inset 0 5px 10px rgba(0,0,0,0.6)"}} />
+      </div>
+    </div>
+  );
+}
+function Topbar() {
+  return (
+    <header className="t-top">
+      <div className="t-brand"><span className="dot"/>DOP&nbsp;POETIC.</div>
+      <nav className="t-nav"><a className="active">THE CAN</a><a>THE WAVES</a><a>FORMULATION</a><a>JOURNAL</a><a>STOCKISTS</a></nav>
+      <div className="t-cart">CART · 1 <b>₹199</b></div>
+    </header>
+  );
+}
+function Tiles() {
+  return (<>
+    <div className="t-tile t1"><CanTile variant="sun"   width={210} tilt={-14}/></div>
+    <div className="t-tile t2"><CanTile variant="moon"  width={210} tilt={-14}/></div>
+    <div className="t-tile t3"><CanTile variant="still" width={210} tilt={-14}/></div>
+    <div className="t-tile t4"><CanTile variant="sun"   width={210} tilt={-14}/></div>
+    <div className="t-tile t5"><CanTile variant="moon"  width={210} tilt={-14}/></div>
+    <div className="t-tile t6"><CanTile variant="still" width={210} tilt={-14}/></div>
+  </>);
+}
+function Hero({ variant }) {
+  const v = T_VARIANTS[variant];
+  return (
+    <section className="t-hero">
+      <div className="t-left">
+        <div className="t-eyebrow" style={{"--accent":v.accent}}>NO. {v.roman} · {v.phase} · 250 ML</div>
+        <h1 className="t-headline">Drink the<br/><em style={{color:v.accent}}>quality</em><br/>of your <span className="strike">caffeine</span><br/>thinking.</h1>
+        <p className="t-sub">{v.line1} {v.line2} Engineered for high performers — not for the energy aisle.</p>
+        <div className="t-actions">
+          <button className="t-btn">ADD TO CART <span className="price">₹199</span></button>
+          <button className="t-btn ghost">SUBSCRIBE · ₹169</button>
+        </div>
+      </div>
+      <div className="t-stage"><Tiles/><div className="t-hero-can"><CanTile variant={variant} width={260} tilt={-10} floating/></div></div>
+      <div className="t-right">
+        <div className="t-spec-card">
+          <div className="head"><div><div>SPECIFICATION</div><div style={{marginTop:6}}>{v.name}</div></div><div className="num">{v.number}</div></div>
+          <div className="t-spec-row"><span className="k">NET</span><span className="v">250 ML / 8.4 OZ</span></div>
+          <div className="t-spec-row"><span className="k">CAFFEINE</span><span className="v">{v.caffeine==="0"?"0 MG · CAFFEINE-FREE":v.caffeine+" MG"}</span></div>
+          <div className="t-spec-row"><span className="k">SUGAR</span><span className="v">0 G</span></div>
+          <div className="t-spec-row"><span className="k">PH LEVEL</span><span className="v">{v.ph}</span></div>
+          <div className="t-spec-row"><span className="k">BREWED</span><span className="v">BANGALORE, INDIA</span></div>
+          <div className="t-spec-row"><span className="k">PRICE</span><span className="v">₹199</span></div>
+        </div>
+        <div><div className="t-quote">"{v.line1}"</div><div className="t-quote-by">— DOP POETIC · {v.phase}</div></div>
+      </div>
+    </section>
+  );
+}
+function VariantSwitcher({ variant, setVariant }) {
+  return (
+    <section className="t-variants">
+      {KEYS.map(k => {
+        const vv = T_VARIANTS[k];
+        return (
+          <div key={k} className={`t-vcard${k===variant?" active":""}`} style={{"--accent":vv.accent}} onClick={()=>setVariant(k)}>
+            <div className="t-vnum">{vv.number}</div>
+            <div className="t-vcol"><div className="t-vname">{vv.name}</div><div className="t-vphase">{vv.phase} · {vv.caffeine}MG CAFFEINE</div></div>
+            <span className="t-vdot" style={{background:vv.accent,boxShadow:`0 0 12px ${vv.accent}`}}/>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+function Lineup() {
+  return (
+    <section className="t-lineup">
+      <div className="t-lineup-head">
+        <div><div className="t-philo-l-eyebrow">THE THREE WAVES — 01 · 02 · 03</div><h2 className="t-lineup-title">One philosophy. <em>Three states.</em></h2></div>
+        <div className="t-lineup-sub">Engineered to the precise pharmacology of their hour. Drink the one that matches the mind you need.</div>
+      </div>
+      <div className="t-lineup-grid">
+        {KEYS.map((k,i) => {
+          const vv = T_VARIANTS[k];
+          const tilt = [-12,-10,-14][i];
+          return (
+            <div key={k} className="t-lineup-cell">
+              <CanTile variant={k} width={210} tilt={tilt}/>
+              <div className="t-lineup-tag"><div className="t-lineup-name">{vv.name}</div><div className="t-lineup-meta">FOR {vv.phase} · {vv.caffeine}MG</div></div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+function Philosophy() {
+  return (
+    <section className="t-philo">
+      <div className="t-philo-grid">
+        <div><div className="t-philo-l-eyebrow">PHILOSOPHY · DOP POETIC</div><h2 className="t-philo-l-head">Performance<br/>and <em>poetry</em><br/>are not<br/>opposites.</h2></div>
+        <div className="t-philo-r">
+          <p>Dopamine, the brain's reward molecule, fires not only from sugar or caffeine — but from meaning, beauty, and resonance. The same neurotransmitter that lights up when we close a deal lights up when we read a perfect line.</p>
+          <p>Dop Poetic was built on that observation. A beverage shouldn't just fuel the body — it should acknowledge the mind. The beverage is not the product. The mental state is the product.</p>
+          <p>Sunwave to activate. Stillwave to focus. Moonwave to restore. Three formulations, one philosophy. For founders, traders, and builders who treat the quality of their thinking as a competitive advantage.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+function App() {
+  const [variant, setVariant] = useState("sun");
+  const v = T_VARIANTS[variant];
+  useEffect(() => { document.documentElement.style.setProperty("--accent", v.accent); }, [v.accent]);
+  return (
+    <div className="tpage" style={{"--accent":v.accent}}>
+      <div className="t-serial-tl">DP/250ML/NO·{v.roman}</div>
+      <div className="t-serial-tr">A MENTAL STATE BEVERAGE</div>
+      <div className="t-serial-bl">BATCH 001 · LIMITED</div>
+      <div className="t-serial-br">MADE IN INDIA · 2026</div>
+      <Topbar/>
+      <Hero variant={variant}/>
+      <VariantSwitcher variant={variant} setVariant={setVariant}/>
+      <Lineup/>
+      <Philosophy/>
+      <footer className="t-foot">
+        <div><b>DOP POETIC.</b> &nbsp; A MENTAL STATE BEVERAGE</div>
+        <div>BANGALORE · MUMBAI · DELHI · HYDERABAD · PUNE</div>
+        <div>EST. MMXXVI · DRINK INTENTIONALLY</div>
+      </footer>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
 </body>
 </html>
