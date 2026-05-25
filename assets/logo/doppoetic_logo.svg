@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" width="520" height="200">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Cinzel:wght@400&amp;display=swap');
+      .dop { font-family: 'Bebas Neue', 'Impact', sans-serif; font-size: 120px; font-weight: 400; }
+      .o-amber { fill: #DA6E1C; }
+      .dop-main { fill: #FFFFFF; }
+      .poet { font-family: 'Cinzel', 'Georgia', serif; font-size: 18px; font-weight: 400; letter-spacing: 10px; fill: #EBE4DA; }
+      .rule { fill: #DA6E1C; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="520" height="200" fill="#0A0908"/>
+
+  <!-- DOP wordmark — D white, O amber, P white -->
+  <text x="80" y="138" class="dop dop-main">D</text>
+  <text x="174" y="138" class="dop o-amber">O</text>
+  <text x="267" y="138" class="dop dop-main">P</text>
+
+  <!-- Amber rule -->
+  <rect x="80" y="148" width="284" height="3" class="rule"/>
+
+  <!-- POETIC -->
+  <text x="114" y="172" class="poet">POETIC</text>
+</svg>
